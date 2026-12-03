@@ -144,8 +144,11 @@ export default function NotificationBell() {
         )}
       </button>
 
+      {/* Mobile: the bell sits at the left edge of the topbar, so the panel opens
+          toward the right. Desktop: the bell is inside the right-hand sidebar,
+          so flip the anchor to open inward over the page instead of off-screen. */}
       {open && (
-        <div className="absolute left-0 mt-2 w-80 max-w-[85vw] bg-white rounded-2xl shadow-soft border border-pastel-pink/50 overflow-hidden z-50">
+        <div className="absolute left-0 lg:left-auto lg:right-0 mt-2 w-80 max-w-[85vw] bg-white rounded-2xl shadow-soft border border-pastel-pink/50 overflow-hidden z-50">
           <div className="flex items-center justify-between px-4 py-3 border-b border-pastel-pink/40">
             <span className="font-black text-warm-mocha text-sm">التنبيهات 🔔</span>
             <div className="flex items-center gap-1">
